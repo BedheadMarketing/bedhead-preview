@@ -10,20 +10,8 @@
     bh-header { position: fixed; top: 0; left: 0; right: 0; z-index: 50; } /* mimics a frozen, overlaying Wix header */
     .preview-note { position: fixed; left: 12px; bottom: 12px; z-index: 99; font: 12px/1.4 system-ui, sans-serif; background: #190828; color: #FFFBEE; padding: 6px 10px; border-radius: 999px; opacity: .7; }
   </style>
-  <script>
-    // In Wix these come from the element's attributes; locally they point at the repo.
-    window.BH_FONT_BASE = '/design/brand/fonts/';
-    window.BH_MEDIA_BASE = '/preview/media/';
-    // Preview only: ?hold=1 freezes the logo intro so it can be reviewed frame by frame.
-    if (/[?&]hold=1/.test(location.search)) window.BH_INTRO_HOLD = true;
-    if (/[?&]ring=1/.test(location.search)) window.BH_INTRO_RING = true;
-    // Preview only: ?rm=1 simulates the "reduce motion" OS setting.
-    if (/[?&]rm=1/.test(location.search)) {
-      const real = window.matchMedia.bind(window);
-      window.matchMedia = (q) => (/prefers-reduced-motion/.test(q) ? { matches: true, media: q, addEventListener() {}, removeEventListener() {}, addListener() {}, removeListener() {} } : real(q));
-    }
-  </script>
-  <script src="shell.js" defer></script>
+  <!-- shell.js sets what Wix passes as attributes (font and media base, worked out from the address) and the test modes. -->
+  <script src="shell.js"></script>
 </head>
 <body>
   <!-- Mirrors the Wix layout: header element, page element, footer element. -->
