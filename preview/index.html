@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bedhead Home Preview</title>
+  <meta name="robots" content="noindex">
+  <style>
+    html, body { margin: 0; background: #FFFBEE; }
+    bh-header { position: fixed; top: 0; left: 0; right: 0; z-index: 50; } /* mimics a frozen, overlaying Wix header */
+    .preview-note { position: fixed; left: 12px; bottom: 12px; z-index: 99; font: 12px/1.4 system-ui, sans-serif; background: #190828; color: #FFFBEE; padding: 6px 10px; border-radius: 999px; opacity: .7; }
+  </style>
+  <script>
+    // In Wix these come from the element's attributes; locally they point at the repo.
+    window.BH_FONT_BASE = '/design/brand/fonts/';
+    window.BH_MEDIA_BASE = '/preview/media/';
+    // Preview only: ?hold=1 freezes the logo intro so it can be reviewed frame by frame.
+    if (/[?&]hold=1/.test(location.search)) window.BH_INTRO_HOLD = true;
+    if (/[?&]ring=1/.test(location.search)) window.BH_INTRO_RING = true;
+    // Preview only: ?rm=1 simulates the "reduce motion" OS setting.
+    if (/[?&]rm=1/.test(location.search)) {
+      const real = window.matchMedia.bind(window);
+      window.matchMedia = (q) => (/prefers-reduced-motion/.test(q) ? { matches: true, media: q, addEventListener() {}, removeEventListener() {}, addListener() {}, removeListener() {} } : real(q));
+    }
+  </script>
+  <script src="shell.js" defer></script>
+</head>
+<body>
+  <!-- Mirrors the Wix layout: header element, page element, footer element. -->
+  <bh-header></bh-header>
+  <bh-home></bh-home>
+  <bh-footer></bh-footer>
+  <div class="preview-note">Local preview: not the live site</div>
+  <script>
+    // Say so when a test mode is on, so a still page is never mistaken for broken animations.
+    const modes = [/[?&]rm=1/.test(location.search) && 'REDUCED MOTION (animations off)', /[?&]hold=1/.test(location.search) && 'INTRO FROZEN'].filter(Boolean);
+    if (modes.length) { const n = document.querySelector('.preview-note'); n.textContent += ' · ' + modes.join(' · '); n.style.background = '#F47BB1'; n.style.color = '#190828'; n.style.opacity = 1; }
+  </script>
+  <script src="../src/public/custom-elements/bh-header.js"></script>
+  <script src="../src/public/custom-elements/bh-home.js"></script>
+  <script src="../src/public/custom-elements/bh-footer.js"></script>
+</body>
+</html>

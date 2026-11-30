@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bedhead Training Preview</title>
+  <meta name="robots" content="noindex">
+  <style>
+    html, body { margin: 0; background: #FFFBEE; }
+    bh-header { position: fixed; top: 0; left: 0; right: 0; z-index: 50; }
+    .preview-note { position: fixed; left: 12px; bottom: 12px; z-index: 99; font: 12px/1.4 system-ui, sans-serif; background: #190828; color: #FFFBEE; padding: 6px 10px; border-radius: 999px; opacity: .7; }
+  </style>
+  <script src="shell.js"></script>
+</head>
+<body>
+  <bh-header></bh-header>
+  <bh-training></bh-training>
+  <bh-footer></bh-footer>
+  <div class="preview-note">Local preview: not the live site</div>
+  <script src="../src/public/custom-elements/bh-header.js"></script>
+  <script src="../src/public/custom-elements/bh-training.js"></script>
+  <script src="../src/public/custom-elements/bh-footer.js"></script>
+</body>
+</html>
